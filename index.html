@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eTutor BM KPM — Nota, BBM & Idea PdP (Tahun 1–6)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --success: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(88,166,255,0.3);
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+    .year-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .year-btn {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .year-btn:hover { border-color: var(--accent); }
+    .year-btn.active {
+      background: var(--accent);
+      color: #0d1117;
+      border-color: var(--accent);
+    }
+    .cards {
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+    .meta-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: #21262d;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tag.sp { color: #d2a8ff; border-color: rgba(210,168,255,0.3); }
+    .copy-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #21262d;
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .inner-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .inner-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .inner-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tab-panel { display: none; font-size: 0.94rem; }
+    .tab-panel.active { display: block; }
+    .tab-panel ul { margin: 8px 0 0; padding-left: 20px; }
+    .tab-panel li { margin-bottom: 5px; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>eTutor BM KPM <span class="badge">DSKP Tahun 1–6</span></h1>
+      <p>Rujukan pantas nota khusus, Bahan Bantu Mengajar (BBM), dan idea aktiviti PdP Bahasa Melayu sekolah rendah.</p>
+    </header>
+
+    <div class="year-tabs" id="yearTabs"></div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Cari topik (contoh: Kata Nama, Karangan, Pantun)..." />
+      <select id="skillFilter">
+        <option value="Semua">Semua Kemahiran DSKP</option>
+        <option value="Mendengar & Bertutur">Mendengar & Bertutur</option>
+        <option value="Membaca">Membaca</option>
+        <option value="Menulis">Menulis</option>
+        <option value="Seni Bahasa">Seni Bahasa</option>
+        <option value="Tatabahasa">Tatabahasa</option>
+      </select>
+    </div>
+
+    <div class="cards" id="cardsContainer"></div>
+
+    <footer>
+      Dibangunkan sebagai rujukan sumber terbuka guru & murid. Boleh diubah suai dan ditambah modul DSKP pada bila-bila masa.
+    </footer>
+  </div>
+
+  <script>
+    const dskpData = [
+      // TAHUN 1
+      {
+        tahun: 1,
+        kemahiran: "Mendengar & Bertutur",
+        sp: "SP 1.1.1 / 1.1.2",
+        tajuk: "Mendengar, Mengecam & Menyebut Bunyi / Perkataan",
+        nota: [
+          "Fokus pada sebutan baku suku kata terbuka (KV + KV) seperti ba-ju, bo-la, ka-ki.",
+          "Bimbing murid mengecam bunyi vokal (a, e, i, o, u) sebelum menggabungkan konsonan.",
+          "Pastikan intonasi jelas dan tidak terlalu laju semasa murid mengajuk."
+        ],
+        bbm: [
+          "Kad imbas suku kata berwarna (merah untuk vokal, biru untuk konsonan).",
+          "Audio sebutan perkataan & pembesar suara mudah alih.",
+          "Papan putih mini setiap kumpulan."
+        ],
+        pdp: [
+          "Set Induksi (5 min): Permainan 'Bisik Berantai' menggunakan satu perkataan KV+KV.",
+          "Aktiviti Utama (20 min): Guru sebut dan tunjuk kad; murid ajuk beramai-ramai dan secara pasangan.",
+          "Penutup (5 min): Murid pilih 2 kad rawak dan sebut dengan kuat di hadapan kelas."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.1",
+        tajuk: "Kata Nama Am & Kata Nama Khas",
+        nota: [
+          "Kata Nama Am merujuk benda, haiwan, orang atau tempat secara umum (ditulis huruf kecil): kucing, sekolah, guru.",
+          "Kata Nama Khas merujuk nama khusus (huruf besar di pangkal): Si Comel, SK Taman Indah, Cikgu Ali."
+        ],
+        bbm: [
+          "2 kotak berlabel: 'Kotak Am' dan 'Kotak Khas'.",
+          "Kad gambar haiwan/tempat beserta pelekat nama."
+        ],
+        pdp: [
+          "Set Induksi: Tunjukkan gambar seekor kucing vs gambar 'Oyen' dan tanya perbezaannya.",
+          "Aktiviti Utama: Murid mengelaskan 10 kad perkataan ke dalam kotak yang betul secara bergilir.",
+          "Penutup: Tulis 2 contoh Kata Nama Khas dalam buku latihan."
+        ]
+      },
+      // TAHUN 2
+      {
+        tahun: 2,
+        kemahiran: "Membaca",
+        sp: "SP 2.1.1 / 2.2.1",
+        tajuk: "Membaca Lancar & Memahami Ayat Mudah",
+        nota: [
+          "Fokus bacaan mekanis dengan jeda (berhenti seketika) di tanda koma (,) dan titik (.).",
+          "Latih murid menjawab soalan pemahaman mudah menggunakan kata tanya: Siapa, Apa, Di mana."
+        ],
+        bbm: [
+          "Buku cerita bergambar bersaiz besar (Big Book).",
+          "Penanda bacaan kertas (reading strip) untuk membantu fokus baris ayat."
+        ],
+        pdp: [
+          "Set Induksi: Soal jawab berdasarkan kulit buku cerita (teka jalan cerita).",
+          "Aktiviti Utama: Bacaan bergilir secara pasangan (Pair Reading) diikuti soalan 5W1H ringkas.",
+          "Penutup: Murid menceritakan semula 1 perkara yang mereka ingat tentang petikan."
+        ]
+      },
+      {
+        tahun: 2,
+        kemahiran: "Seni Bahasa",
+        sp: "SP 4.1.1 / 4.2.2",
+        tajuk: "Pantun Dua Kerat & Lagu Kanak-Kanak",
+        nota: [
+          "Pantun dua kerat mempunyai rima hujung yang sama (a-a).",
+          "Baris pertama ialah pembayang, baris kedua ialah maksud."
+        ],
+        bbm: [
+          "Kertas mahjong dengan potongan baris pantun berwarna.",
+          "Klip muzik irama asli/perlahan sebagai latar."
+        ],
+        pdp: [
+          "Set Induksi: Guru melafazkan pantun dua kerat sambil bertepuk tangan mengikut rentak.",
+          "Aktiviti Utama: Murid memadankan keratan pembayang dengan keratan maksud yang betul.",
+          "Penutup: Setiap kumpulan mempersembahkan satu pantun secara berirama."
+        ]
+      },
+      // TAHUN 3
+      {
+        tahun: 3,
+        kemahiran: "Menulis",
+        sp: "SP 3.2.1 / 3.3.1",
+        tajuk: "Membina Ayat Tunggal & Ayat Majmuk",
+        nota: [
+          "Ayat tunggal mempunyai satu subjek dan satu predikat (Ali bermain bola).",
+          "Ayat majmuk menggabungkan dua ayat menggunakan kata hubung seperti dan, tetapi, kerana, sambil."
+        ],
+        bbm: [
+          "Kad 'Jambatan Kata Hubung' (dan, tetapi, kerana, sambil).",
+          "Gambar situasi tunggal (contoh: suasana di taman permainan)."
+        ],
+        pdp: [
+          "Set Induksi: Bina 2 ayat pendek tentang gambar yang dipaparkan.",
+          "Aktiviti Utama: Gunakan kad kata hubung untuk menyambung 2 ayat tunggal menjadi ayat majmuk.",
+          "Penutup: Semakan silang (peer check) bersama rakan sebelah."
+        ]
+      },
+      {
+        tahun: 3,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.2 / 5.1.3",
+        tajuk: "Kata Kerja Aktif & Kata Adjektif",
+        nota: [
+          "Kata kerja aktif transitif memerlukan objek (memasak nasi, membaca buku).",
+          "Kata adjektif menerangkan sifat atau keadaan (tinggi, laju, wangi, rajin)."
+        ],
+        bbm: [
+          "Roda aksi (kata kerja) dan kad situasi.",
+          "Senarai semak sifat objek di dalam kelas."
+        ],
+        pdp: [
+          "Set Induksi: Permainan 'Teka Aksi' (Charades) di hadapan kelas.",
+          "Aktiviti Utama: Murid menulis 3 ayat menggunakan gabungan Kata Kerja + Kata Adjektif.",
+          "Penutup: Bacaan 2 ayat terbaik oleh sukarelawan murid."
+        ]
+      },
+      // TAHUN 4
+      {
+        tahun: 4,
+        kemahiran: "Menulis",
+        sp: "SP 3.3.1 / 3.3.2",
+        tajuk: "Draf & Penulisan Karangan Berformat (Surat Kiriman Tidak Rasmi)",
+        nota: [
+          "Komponen wajib: Alamat pengirim, tarikh, kata hadap (Menemui sahabatku...), isi penting, penutup & tandatangan.",
+          "Gunakan bahasa santai tetapi sopan dan ejaan yang betul."
+        ],
+        bbm: [
+          "Templat kerangka surat kosong (cetakan A4).",
+          "Sampul surat contoh sebagai visual sebenar."
+        ],
+        pdp: [
+          "Set Induksi: Bincang perbezaan mesej WhatsApp dengan surat kiriman fizikal.",
+          "Aktiviti Utama: Murid melengkapkan draf surat berdasarkan peta minda isi penting.",
+          "Penutup: Gallery Walk untuk membaca hasil kerja rakan."
+        ]
+      },
+      {
+        tahun: 4,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.2.1",
+        tajuk: "Kata Berimbuhan Awalan & Akhiran (meN-, ber-, -kan, -i)",
+        nota: [
+          "Imbuhan mengubah fungsi atau makna kata dasar.",
+          "Ingatkan hukum D, T, S, P luluh bagi imbuhan meN- (sapu → menyapu, tulis → menulis)."
+        ],
+        bbm: [
+          "Carta roda imbuhan & kad kata dasar.",
+          "Lembaran kerja 'Cari & Padan'."
+        ],
+        pdp: [
+          "Set Induksi: Paparkan perkataan pelik seperti 'metulis' dan minta murid betulkan.",
+          "Aktiviti Utama: Pertandingan kumpulan membina paling banyak perkataan berimbuhan yang sah dalam 5 minit.",
+          "Penutup: Rumusan cepat peraturan ejaan imbuhan meN-."
+        ]
+      },
+      // TAHUN 5
+      {
+        tahun: 5,
+        kemahiran: "Membaca",
+        sp: "SP 2.3.1 / 2.3.2",
+        tajuk: "Membaca Teks Ilmiah & Mengenal Pasti Idea Utama / Idea Sampingan",
+        nota: [
+          "Idea utama biasanya berada di ayat pertama (ayat topik) setiap perenggan.",
+          "Idea sampingan ialah huraian atau contoh yang menyokong idea utama."
+        ],
+        bbm: [
+          "Petikan rencana ringkas (tema alam sekitar / sains).",
+          "Pen penanda (highlighter) 2 warna: kuning (idea utama), hijau (idea sampingan)."
+        ],
+        pdp: [
+          "Set Induksi: Tayang satu gambar pencemaran dan minta 1 ayat kesimpulan.",
+          "Aktiviti Utama: Murid menggarisi idea utama dan sampingan dalam kumpulan menggunakan pen penanda.",
+          "Penutup: Bentangkan dalam bentuk Peta Pokok (i-Think)."
+        ]
+      },
+      {
+        tahun: 5,
+        kemahiran: "Seni Bahasa",
+        sp: "SP 4.1.1 / 4.2.1",
+        tajuk: "Peribahasa (Simpulan Bahasa & Perumpamaan)",
+        nota: [
+          "Simpulan bahasa terdiri daripada dua patah perkataan (ringan tulang, buah tangan).",
+          "Perumpamaan menggunakan kata bandingan seperti bagai, bak, ibarat, seperti."
+        ],
+        bbm: [
+          "Kad bergambar kiasan (contoh: gambar tulang ringan vs orang rajin).",
+          "Kuiz pantas di papan putih."
+        ],
+        pdp: [
+          "Set Induksi: Lakonkan satu simpulan bahasa tanpa bercakap.",
+          "Aktiviti Utama: Murid membina satu perenggan pendek yang mengandungi sekurang-kurangnya 2 peribahasa.",
+          "Penutup: Sesi teka peribahasa pantas."
+        ]
+      },
+      // TAHUN 6
+      {
+        tahun: 6,
+        kemahiran: "Menulis",
+        sp: "SP 3.3.1 / 3.3.2",
+        tajuk: "Karangan Pendapat & Perbincangan (Format UASA Bahagian C/D)",
+        nota: [
+          "Gunakan teknik **P-H-C-K** bagi setiap perenggan isi: **P**oint (Isi) + **H**uraian + **C**ontoh + **K**esimpulan kecil.",
+          "Sertakan penanda wacana (Selain itu, Oleh hal yang demikian, Tuntasnya) untuk kelancaran ayat."
+        ],
+        bbm: [
+          "Rangka Peta Alir karangan (Pendahuluan → 3 Isi → Penutup).",
+          "Senarai semak penyuntingan kendiri (ejaan, tanda baca, penanda wacana)."
+        ],
+        pdp: [
+          "Set Induksi: Sesi debat mini 3 minit tentang satu tajuk semasa.",
+          "Aktiviti Utama: Kumpulan menulis 1 perenggan isi lengkap menggunakan teknik P-H-C-K.",
+          "Penutup: Semakan bersama kelas menggunakan kriteria pemarkahan ringkas."
+        ]
+      },
+      {
+        tahun: 6,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.3.1 / 5.3.2",
+        tajuk: "Ayat Aktif & Ayat Pasif / Cakap Ajuk & Cakap Pindah",
+        nota: [
+          "Ayat Pasif (KGND 1 & 2): Objek + Subjek + Kata Kerja tanpa 'di-' (Buku itu saya baca).",
+          "Ayat Pasif (KGND 3): Objek + di- + Kata Kerja + oleh + Subjek (Buku itu dibaca oleh Ali).",
+          "Cakap ajuk menggunakan tanda petik (\"...\") manakala cakap pindah tidak menggunakan tanda petik."
+        ],
+        bbm: [
+          "Kad ayat transformasi (Aktif ↔ Pasif).",
+          "Komik pendek bergambar dialog."
+        ],
+        pdp: [
+          "Set Induksi: Tunjukkan 2 baris dialog komik dan minta murid ceritakan semula kepada guru.",
+          "Aktiviti Utama: Murid menukarkan 5 ayat cakap ajuk kepada cakap pindah secara berpasangan.",
+          "Penutup: Latih tubi pantas 3 soalan lisan."
+        ]
+      }
+    ];
+
+    let activeYear = 1;
+    const yearTabsEl = document.getElementById("yearTabs");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const searchInput = document.getElementById("searchInput");
+    const skillFilter = document.getElementById("skillFilter");
+
+    function renderYearTabs() {
+      yearTabsEl.innerHTML = "";
+      for (let y = 1; y <= 6; y++) {
+        const btn = document.createElement("button");
+        btn.className = "year-btn" + (y === activeYear ? " active" : "");
+        btn.textContent = "Tahun " + y;
+        btn.onclick = () => {
+          activeYear = y;
+          renderYearTabs();
+          renderCards();
+        };
+        yearTabsEl.appendChild(btn);
+      }
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+    }
+
+    function copyText(item, btn) {
+      const text = [
+        `[${item.tahun ? "BM Tahun " + item.tahun : ""} | ${item.kemahiran} | ${item.sp}]`,
+        `Tajuk: ${item.tajuk}`,
+        "",
+        "NOTA KHUSUS:",
+        ...item.nota.map(n => "- " + n),
+        "",
+        "BAHAN BANTU MENGAJAR (BBM):",
+        ...item.bbm.map(b => "- " + b),
+        "",
+        "IDEA PDP:",
+        ...item.pdp.map(p => "- " + p)
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Disalin!";
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const skill = skillFilter.value;
+
+      const filtered = dskpData.filter(item => {
+        const matchYear = item.tahun === activeYear;
+        const matchSkill = skill === "Semua" || item.kemahiran === skill;
+        const matchQuery = !q ||
+          item.tajuk.toLowerCase().includes(q) ||
+          item.kemahiran.toLowerCase().includes(q) ||
+          item.nota.some(n => n.toLowerCase().includes(q));
+        return matchYear && matchSkill && matchQuery;
+      });
+
+      if (!filtered.length) {
+        cardsContainer.innerHTML = `<div class="empty">Tiada modul dijumpai bagi carian ini untuk Tahun ${activeYear}. Cuba tukar kata kunci atau kemahiran.</div>`;
+        return;
+      }
+
+      cardsContainer.innerHTML = "";
+      filtered.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const notaList = item.nota.map(n => `<li>${escapeHtml(n)}</li>`).join("");
+        const bbmList = item.bbm.map(b => `<li>${escapeHtml(b)}</li>`).join("");
+        const pdpList = item.pdp.map(p => `<li>${escapeHtml(p)}</li>`).join("");
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">${escapeHtml(item.tajuk)}</h2>
+              <div class="meta-row">
+                <span class="tag">${escapeHtml(item.kemahiran)}</span>
+                <span class="tag sp">${escapeHtml(item.sp)}</span>
+              </div>
+            </div>
+            <button class="copy-btn">Salin untuk eRPH</button>
+          </div>
+
+          <div class="inner-tabs">
+            <button class="inner-tab active" data-target="nota-${idx}">Nota Khusus</button>
+            <button class="inner-tab" data-target="bbm-${idx}">Bahan Bantu Mengajar</button>
+            <button class="inner-tab" data-target="pdp-${idx}">Idea PdP</button>
+          </div>
+
+          <div class="tab-panel active" id="nota-${idx}"><ul>${notaList}</ul></div>
+          <div class="tab-panel" id="bbm-${idx}"><ul>${bbmList}</ul></div>
+          <div class="tab-panel" id="pdp-${idx}"><ul>${pdpList}</ul></div>
+        `;
+
+        card.querySelector(".copy-btn").onclick = (e) => copyText(item, e.target);
+
+        const tabs = card.querySelectorAll(".inner-tab");
+        const panels = card.querySelectorAll(".tab-panel");
+        tabs.forEach(tab => {
+          tab.onclick = () => {
+            tabs.forEach(t => t.classList.remove("active"));
+            panels.forEach(p => p.classList.remove("active"));
+            tab.classList.add("active");
+            card.querySelector("#" + tab.dataset.target).classList.add("active");
+          };
+        });
+
+        cardsContainer.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", renderCards);
+    skillFilter.addEventListener("change", renderCards);
+
+    renderYearTabs();
+    renderCards();
+  </script>
+</body>
+</html>
