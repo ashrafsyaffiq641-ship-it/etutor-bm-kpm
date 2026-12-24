@@ -13,7 +13,8 @@
       --muted: #8b949e;
       --accent: #58a6ff;
       --accent-soft: rgba(88, 166, 255, 0.14);
-      --success: #3fb950;
+      --gold: #d99b38;
+      --gold-soft: rgba(217, 155, 56, 0.14);
     }
     * { box-sizing: border-box; }
     body {
@@ -24,7 +25,7 @@
       line-height: 1.6;
     }
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 24px 18px 60px;
     }
@@ -78,9 +79,7 @@
       font-size: 0.95rem;
       outline: none;
     }
-    input[type="text"]:focus, select:focus {
-      border-color: var(--accent);
-    }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
     .clear-btn {
       padding: 0 14px;
       border-radius: 8px;
@@ -96,7 +95,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
     .year-btn {
       padding: 8px 15px;
@@ -114,6 +113,11 @@
       background: var(--accent);
       color: #0d1117;
       border-color: var(--accent);
+    }
+    .stats-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
     }
     .cards {
       display: grid;
@@ -152,6 +156,7 @@
       border: 1px solid var(--border);
     }
     .tag.sp { color: #d2a8ff; border-color: rgba(210,168,255,0.3); }
+    .tag.bahagian { color: var(--gold); background: var(--gold-soft); border-color: rgba(217,155,56,0.3); }
     .copy-btn {
       padding: 6px 12px;
       border-radius: 7px;
@@ -207,15 +212,15 @@
 <body>
   <div class="container">
     <header>
-      <h1>eTutor BM KPM <span class="badge">DSKP Tahun 1–6 · 30 Modul</span></h1>
-      <p>Rujukan pantas nota khusus, Bahan Bantu Mengajar (BBM), dan idea aktiviti PdP Bahasa Melayu sekolah rendah.</p>
+      <h1>eTutor BM KPM <span class="badge" id="totalBadge">DSKP Tahun 1–6</span></h1>
+      <p>Rujukan pantas nota khusus, Bahan Bantu Mengajar (BBM), dan idea aktiviti PdP Bahasa Melayu sekolah rendah (Tahun 1 dilengkapi 19 topik penuh Tatabahasa & Ayat).</p>
     </header>
 
     <div class="year-tabs" id="yearTabs"></div>
 
     <div class="controls">
       <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Cari topik (contoh: Pantun, Kata Nama, Karangan)..." />
+        <input type="text" id="searchInput" placeholder="Cari topik (contoh: Kata Hubung, Ayat Majmuk, Pantun)..." />
         <button class="clear-btn" id="clearBtn" title="Padam carian">Padam</button>
       </div>
       <select id="skillFilter">
@@ -228,6 +233,7 @@
       </select>
     </div>
 
+    <div class="stats-bar" id="statsBar"></div>
     <div class="cards" id="cardsContainer"></div>
 
     <footer>
@@ -237,16 +243,17 @@
 
   <script>
     const dskpData = [
-      // ==================== TAHUN 1 ====================
+      // ==================== TAHUN 1 (KEMASKINI PENUH DARI NOTA PDF) ====================
       {
         tahun: 1,
         kemahiran: "Mendengar & Bertutur",
         sp: "SP 1.1.1 / 1.1.2",
+        bahagian: "Kemahiran Asas",
         tajuk: "Mendengar, Mengecam & Menyebut Bunyi / Perkataan (KV + KV)",
         nota: [
+          "Mengecam bunyi, menyebut perkataan dengan betul, dan memberikan respons sopan.",
           "Fokus pada sebutan baku suku kata terbuka (KV + KV) seperti ba-ju, bo-la, ka-ki.",
-          "Bimbing murid mengecam bunyi vokal (a, e, i, o, u) sebelum menggabungkan konsonan.",
-          "Pastikan intonasi jelas dan tidak terlalu laju semasa murid mengajuk."
+          "Bimbing murid mengecam bunyi vokal (a, e, i, o, u) sebelum menggabungkan konsonan."
         ],
         bbm: [
           "Kad imbas suku kata berwarna (merah untuk vokal, biru untuk konsonan).",
@@ -263,9 +270,10 @@
         tahun: 1,
         kemahiran: "Membaca",
         sp: "SP 2.1.1 / 2.1.2",
+        bahagian: "Kemahiran Asas",
         tajuk: "Membaca Suku Kata, Perkataan & Frasa Mudah",
         nota: [
-          "Mulakan dengan bunyi huruf → gabungan suku kata → perkataan → frasa pendek (baju baru, bola biru).",
+          "Membaca suku kata (KV+KV, KVK), perkataan, frasa, serta ayat mudah secara lancar dan faham.",
           "Gunakan kaedah pandang sebut bersama gambar bagi membantu murid mengaitkan makna."
         ],
         bbm: [
@@ -282,10 +290,12 @@
         tahun: 1,
         kemahiran: "Menulis",
         sp: "SP 3.1.1 / 3.2.1",
-        tajuk: "Asas Menulis Secara Mekanis (Huruf, Suku Kata & Perkataan)",
+        bahagian: "Kemahiran Asas",
+        tajuk: "Asas Menulis Secara Mekanis (Huruf, Suku Kata & Ayat Asas)",
         nota: [
+          "Menulis huruf secara mekanis dengan kemas serta membina ayat tunggal dan majmuk asas.",
           "Pastikan cara memegang pensel yang betul (tripod grip) dan postur duduk yang selesa.",
-          "Bimbing murid menulis huruf kecil dan besar di atas garisan tiga (merah-biru-merah) mengikut arah yang betul."
+          "Bimbing murid menulis huruf kecil dan besar di atas garisan tiga (merah-biru-merah)."
         ],
         bbm: [
           "Lembaran kerja garis tiga berpandu anak panah.",
@@ -301,10 +311,11 @@
         tahun: 1,
         kemahiran: "Seni Bahasa",
         sp: "SP 4.1.1 / 4.2.2",
-        tajuk: "Pantun Dua Kerat & Nyanyian Kanak-Kanak",
+        bahagian: "Kemahiran Asas",
+        tajuk: "Pantun Dua Kerat, Lagu Kanak-Kanak & Bercerita",
         nota: [
-          "Pantun dua kerat mempunyai satu pembayang dan satu maksud dengan rima hujung yang sama (a-a).",
-          "Fokus pada keseronokan melafazkan irama dan gaya badan yang bersesuaian."
+          "Menghayati pantun dua kerat, lagu kanak-kanak, dan bercerita dengan sebutan jelas.",
+          "Pantun dua kerat mempunyai satu pembayang dan satu maksud dengan rima hujung yang sama (a-a)."
         ],
         bbm: [
           "Lirik pantun bergambar di papan putih/slaid.",
@@ -316,23 +327,412 @@
           "Penutup: Nyanyian beramai-ramai sebagai rumusan ceria."
         ]
       },
+
+      // BAHAGIAN A: GOLONGAN KATA (TOPIK 01 - 14)
       {
         tahun: 1,
         kemahiran: "Tatabahasa",
         sp: "SP 5.1.1",
-        tajuk: "Kata Nama Am & Kata Nama Khas",
+        bahagian: "Bahagian A · Topik 01",
+        tajuk: "01. Kata Nama Am",
         nota: [
-          "Kata Nama Am merujuk benda, haiwan, orang atau tempat secara umum (huruf kecil): kucing, sekolah, guru.",
-          "Kata Nama Khas merujuk nama khusus (huruf besar di pangkal): Si Comel, SK Taman Indah, Cikgu Ali."
+          "Perkataan yang merujuk kepada benda, orang, haiwan, atau tempat secara umum. Ditulis dengan huruf kecil (kecuali pada awal ayat).",
+          "Orang: guru, ibu, doktor, adik | Haiwan: kucing, ikan, burung, lembu.",
+          "Benda: buku, pensel, meja, bola | Tempat: sekolah, rumah, taman, kedai.",
+          "Contoh ayat: Adik bermain bola di taman. | Seekor kucing tidur di atas meja."
+        ],
+        bbm: [
+          "Kad gambar orang, haiwan, benda, dan tempat.",
+          "Carta jadual 4 lajur (Orang | Haiwan | Benda | Tempat)."
+        ],
+        pdp: [
+          "Set Induksi: Minta murid namakan 3 benda yang ada di atas meja masing-masing.",
+          "Aktiviti Utama: Murid mengelaskan kad perkataan ke dalam 4 kategori (orang/haiwan/benda/tempat).",
+          "Penutup: Tulis 2 ayat mudah menggunakan Kata Nama Am."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.1",
+        bahagian: "Bahagian A · Topik 02",
+        tajuk: "02. Kata Nama Khas",
+        nota: [
+          "Perkataan yang merujuk kepada nama khusus atau khas bagi orang, haiwan, benda, atau tempat. Wajib ditulis dengan huruf besar pada huruf pertama.",
+          "Orang: Ali, Siti, Cikgu Aiman | Haiwan: Si Comel, Sang Kancil.",
+          "Benda: Proton Saga, Sang Kancil (buku) | Tempat: Kuala Lumpur, SK Taman Indah.",
+          "Tip Ingat: Am = umum (huruf kecil) · Khas = ada nama sendiri (huruf besar)."
         ],
         bbm: [
           "2 kotak berlabel: 'Kotak Am' dan 'Kotak Khas'.",
-          "Kad gambar haiwan/tempat beserta pelekat nama."
+          "Kad gambar haiwan/tempat beserta pelekat nama khas."
         ],
         pdp: [
-          "Set Induksi: Tunjukkan gambar seekor kucing vs gambar 'Oyen' dan tanya perbezaannya.",
-          "Aktiviti Utama: Murid mengelaskan 10 kad perkataan ke dalam kotak yang betul secara bergilir.",
-          "Penutup: Tulis 2 contoh Kata Nama Khas dalam buku latihan."
+          "Set Induksi: Tunjukkan gambar seekor kucing vs 'Si Comel' dan tanya perbezaan huruf awalnya.",
+          "Aktiviti Utama: Murid mengelaskan 10 kad perkataan ke dalam Kotak Am atau Kotak Khas.",
+          "Penutup: Kuiz pantas — 'kucing' atau 'Si Tompok' yang merupakan Kata Nama Khas?"
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.1",
+        bahagian: "Bahagian A · Topik 03",
+        tajuk: "03. Kata Ganti Nama Diri",
+        nota: [
+          "Perkataan yang digunakan untuk menggantikan nama orang semasa bercakap.",
+          "Pertama (Diri Sendiri): saya, aku, kami, kita.",
+          "Kedua (Teman Bercakap): kamu, awak.",
+          "Ketiga (Orang yang Diceritakan): dia, beliau, mereka.",
+          "Contoh ayat: Saya suka membaca buku. | Kita mesti menjaga kebersihan kelas. | Mereka bermain bersama."
+        ],
+        bbm: [
+          "Kad watak berlabel (Saya, Kamu, Dia, Kami, Kita, Mereka).",
+          "Pelekat arah tangan (tunjuk diri, tunjuk kawan, tunjuk kumpulan)."
+        ],
+        pdp: [
+          "Set Induksi: Permainan tunjuk arah — guru sebut 'Saya' (murid tunjuk dada), 'Kamu' (tunjuk kawan).",
+          "Aktiviti Utama: Latih tubi melengkapkan dialog ringkas menggunakan kata ganti nama diri yang betul.",
+          "Penutup: Murid bina 1 ayat menggunakan 'saya' dan 1 ayat menggunakan 'kita'."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.2",
+        bahagian: "Bahagian A · Topik 04",
+        tajuk: "04. Kata Kerja",
+        nota: [
+          "Perkataan yang menunjukkan perbuatan atau aktiviti yang dilakukan oleh manusia, haiwan, atau benda.",
+          "Contoh kata: makan, minum, lari, tidur, membaca, menulis, menyapu, melompat, memasak.",
+          "Contoh ayat: Ibu memasak nasi di dapur. | Burung itu terbang tinggi."
+        ],
+        bbm: [
+          "Kad aksi bergambar (action flashcards).",
+          "Roda putar kata kerja."
+        ],
+        pdp: [
+          "Set Induksi: Permainan 'Teka Aksi' (Charades) di hadapan kelas.",
+          "Aktiviti Utama: Murid memilih 1 kad aksi dan membina ayat lisan/bertulis mudah.",
+          "Penutup: Nyanyian lagu aksi ringkas sambil membuat pergerakan."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.3",
+        bahagian: "Bahagian A · Topik 05",
+        tajuk: "05. Kata Adjektif (Kata Sifat)",
+        nota: [
+          "Perkataan yang menerangkan sifat, keadaan, warna, bentuk, atau saiz sesuatu benda, orang, atau tempat.",
+          "Warna: merah, biru, hijau | Saiz/Bentuk: besar, kecil, bulat, panjang.",
+          "Perasaan/Sifat: gembira, rajin, bersih, cantik | Rasa/Bau: manis, masam, wangi.",
+          "Contoh ayat: Bunga mawar itu sangat wangi. | Amir memakai baju biru."
+        ],
+        bbm: [
+          "Kotak misteri berisi objek pelbagai tekstur/saiz (bola kecil, pembaris panjang, kain lembut).",
+          "Kad warna dan pelekat bintang."
+        ],
+        pdp: [
+          "Set Induksi: Minta 2 murid rasa objek dalam kotak misteri dan sebut sifatnya.",
+          "Aktiviti Utama: Padankan objek di dalam kelas dengan kata adjektif yang sesuai.",
+          "Penutup: Murid melukis 1 benda dan labelkan warna + saiznya."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.2",
+        bahagian: "Bahagian A · Topik 06",
+        tajuk: "06. Kata Kerja Pasif",
+        nota: [
+          "Kata kerja yang menerima awalan di- atau digunakan selepas kata ganti nama diri pertama/kedua, menerangkan perkara yang dikenakan perbuatan.",
+          "Contoh kata: dibaca, dimakan, dicuci, disusun, ditulis, disapu.",
+          "Contoh ayat: Buku cerita itu dibaca oleh Amin. | Lantai kelas disapu oleh murid-murid."
+        ],
+        bbm: [
+          "Kad transformasi (membaca → dibaca, menyapu → disapu).",
+          "Gambar situasi bilik darjah."
+        ],
+        pdp: [
+          "Set Induksi: Guru lakukan aksi 'buka buku' dan sebut 'Buku dibuka oleh cikgu'.",
+          "Aktiviti Utama: Murid menukarkan 4 kata kerja aktif (meN-) kepada pasif (di-).",
+          "Penutup: Semakan lisan beramai-ramai."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.4",
+        bahagian: "Bahagian A · Topik 07",
+        tajuk: "07. Kata Hubung",
+        nota: [
+          "Perkataan yang digunakan untuk menyambung dua perkataan, frasa, atau ayat supaya menjadi satu ayat yang lengkap.",
+          "dan (gabung sama): Ayah dan ibu pergi ke pasar. | atau (pilihan): Awak mahu minum susu atau jus?",
+          "tetapi (perbezaan): Baju itu cantik tetapi mahal. | kerana (sebab): Saya gembira kerana mendapat hadiah.",
+          "sambil (dua kerja serentak): Adik makan sambil menonton televisyen."
+        ],
+        bbm: [
+          "Kad 'Jambatan Kata Hubung' (dan, atau, tetapi, kerana, sambil).",
+          "Pita kertas untuk menyambung 2 keratan ayat."
+        ],
+        pdp: [
+          "Set Induksi: Tunjukkan 2 ayat pendek dan tanya bagaimana cara menyambungnya.",
+          "Aktiviti Utama: Murid pilih 'Jambatan Kata Hubung' yang tepat untuk menyambung ayat di papan putih.",
+          "Penutup: Latihan pengukuhan — Adik menangis _______ jatuh basikal."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.4",
+        bahagian: "Bahagian A · Topik 08",
+        tajuk: "08. Kata Seru",
+        nota: [
+          "Perkataan yang digunakan untuk melahirkan perasaan seperti gembira, terkejut, sakit, hairan, atau sedih. Sentiasa diakhiri dengan tanda seru (!) pada hujung ayat.",
+          "Wah (kagum/terkejut) · Aduh (sakit) · Oh (faham/terkejut) · Amboi (memuji/hairan) · Eh (hairan).",
+          "Contoh ayat: Wah, cantiknya lukisan kamu! | Aduh, sakitnya kaki saya!"
+        ],
+        bbm: [
+          "Kad emoji perasaan (kagum, sakit, terkejut, hairan).",
+          "Kad tanda baca besar (!)."
+        ],
+        pdp: [
+          "Set Induksi: Guru buat mimik muka terkejut/sakit dan minta murid teka kata seru yang sesuai.",
+          "Aktiviti Utama: Padankan kad emoji dengan kata seru dan baca dengan intonasi penuh perasaan.",
+          "Penutup: Letakkan tanda baca yang betul: Wah___ cantiknya bunga itu___"
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.4",
+        bahagian: "Bahagian A · Topik 09",
+        tajuk: "09. Kata Perintah",
+        nota: [
+          "Perkataan yang digunakan untuk memberi arahan, permintaan, atau larangan secara sopan.",
+          "Sila (mempelawa dengan sopan): Sila duduk di kerusi ini.",
+          "Tolong (meminta bantuan): Tolong ambilkan pensel saya.",
+          "Harap (mengharapkan sesuatu): Harap semua murid beratur.",
+          "Jangan (melarang): Jangan berlari di dalam kelas."
+        ],
+        bbm: [
+          "Poster peraturan kelas bergambar.",
+          "Kad hijau (Sila/Tolong/Harap) dan kad merah (Jangan)."
+        ],
+        pdp: [
+          "Set Induksi: Permainan 'Cikgu Kata' menggunakan arahan Sila dan Jangan.",
+          "Aktiviti Utama: Murid membina 2 ayat permintaan sopan menggunakan Sila dan Tolong secara berpasangan.",
+          "Penutup: Refleksi adab bercakap sopan dengan guru dan rakan."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.4",
+        bahagian: "Bahagian A · Topik 10",
+        tajuk: "10. Kata Sendi Nama",
+        nota: [
+          "Perkataan yang berada di hadapan kata nama untuk menerangkan tempat, masa, arah, atau tujuan.",
+          "di (tempat: di rumah) · ke (arah: ke sekolah) · dari (tempat/masa asal: dari Melaka).",
+          "daripada (orang/benda asal: daripada ibu) · pada (masa/orang: pada pukul 8) · kepada (orang penerima: kepada guru).",
+          "Tip Penting: 'di' (tempat) ditulis terpisah — contoh: di kelas, di taman."
+        ],
+        bbm: [
+          "Kad padanan (di + tempat, ke + arah, pada + masa).",
+          "Lembaran kerja isi tempat kosong."
+        ],
+        pdp: [
+          "Set Induksi: Tanya murid 'Di mana buku kamu?' dan 'Ke mana kamu pergi pagi tadi?'.",
+          "Aktiviti Utama: Latih tubi memilih antara di/ke/dari/daripada/pada/kepada.",
+          "Penutup: Ingatkan semula tip menulis 'di' secara terpisah untuk tempat."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.4",
+        bahagian: "Bahagian A · Topik 11",
+        tajuk: "11. Kata Arah",
+        nota: [
+          "Perkataan yang menunjukkan kedudukan atau arah sesuatu benda dan biasanya hadir selepas kata sendi nama (di, ke, dari).",
+          "Contoh kata: atas, bawah, dalam, luar, hadapan, belakang, tepi, tengah, kiri, kanan.",
+          "Contoh ayat: Buku itu ada di atas meja. | Kucing itu bersembunyi di bawah kerusi."
+        ],
+        bbm: [
+          "Satu kotak kosong dan anak patung/bola kecil untuk demonstrasi posisi.",
+          "Kad arah bergambar."
+        ],
+        pdp: [
+          "Set Induksi: Letakkan bola di atas/bawah/dalam kotak dan minta murid sebut lokasinya.",
+          "Aktiviti Utama: Permainan mencari harta karun mini mengikut arahan kata arah.",
+          "Penutup: Uji minda — Bantal itu berada di (atas / dalam) katil."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.1.4",
+        bahagian: "Bahagian A · Topik 12",
+        tajuk: "12. Kata Tanya",
+        nota: [
+          "Perkataan yang digunakan untuk menanyakan sesuatu. Ayat tanya mesti berakhir dengan tanda soal (?).",
+          "Apa (benda/haiwan) · Siapa (orang) · Mana / Di mana (tempat) · Bila (masa/hari) · Berapa (bilangan/harga).",
+          "Contoh ayat: Siapa nama guru kamu? | Di mana kamu tinggal?"
+        ],
+        bbm: [
+          "Kad soalan 5 kata tanya + kad tanda soal besar (?).",
+          "Mikrofon mainan untuk sesi temu bual mini."
+        ],
+        pdp: [
+          "Set Induksi: Guru jadi wartawan dan tanya 3 soalan mudah kepada murid.",
+          "Aktiviti Utama: Pasangan murid saling menemu bual menggunakan 'Siapa', 'Di mana', dan 'Apa'.",
+          "Penutup: Pastikan setiap soalan bertulis ada tanda soal (?)."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.2.2",
+        bahagian: "Bahagian A · Topik 13",
+        tajuk: "13. Kata Majmuk",
+        nota: [
+          "Dua perkataan yang digabungkan untuk membawa satu makna baharu. Biasanya ditulis terpisah.",
+          "Contoh: papan tulis, kasut sekolah, bilik darjah, kerusi roda, guru besar, jam tangan, kapal terbang.",
+          "Contoh ayat: Cikgu menulis di atas papan tulis."
+        ],
+        bbm: [
+          "Kad puzzle 2 bahagian (papan + tulis, kasut + sekolah, jam + tangan).",
+          "Gambar objek kata majmuk di persekitaran sekolah."
+        ],
+        pdp: [
+          "Set Induksi: Tunjukkan gambar jam + gambar tangan → minta murid gabungkan.",
+          "Aktiviti Utama: Pertandingan kumpulan mencantumkan kad puzzle menjadi kata majmuk yang betul.",
+          "Penutup: Tulis 2 contoh kata majmuk yang ada di dalam bilik darjah."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.2.3",
+        bahagian: "Bahagian A · Topik 14",
+        tajuk: "14. Kata Ganda",
+        nota: [
+          "Perkataan yang diulang (ditulis dengan tanda sempang -) untuk menunjukkan bilangan yang banyak.",
+          "Contoh: buku-buku, murid-murid, kawan-kawan, bunga-bunga, kupu-kupu, kanak-kanak.",
+          "Contoh ayat: Murid-murid sedang beratur di kantin."
+        ],
+        bbm: [
+          "Gambar 1 objek (buku) vs gambar banyak objek (buku-buku).",
+          "Kad tanda sempang (-)."
+        ],
+        pdp: [
+          "Set Induksi: Tunjukkan 1 batang pensel dan kemudian 5 batang pensel.",
+          "Aktiviti Utama: Murid menukarkan 5 kata tunggal kepada kata ganda dengan tanda sempang yang betul.",
+          "Penutup: Uji minda — Kata ganda bagi banyak bunga ialah _______."
+        ]
+      },
+
+      // BAHAGIAN B: JENIS-JENIS AYAT (TOPIK 15 - 19)
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.3.2",
+        bahagian: "Bahagian B · Topik 15",
+        tajuk: "15. Ayat Perintah",
+        nota: [
+          "Ayat yang digunakan untuk menyuruh, meminta, mempelawa, atau melarang seseorang melakukan sesuatu. Berakhir dengan tanda noktah (.).",
+          "Contoh: Sila masuk ke dalam kelas. | Tolong tutup pintu itu. | Jangan bising di perpustakaan."
+        ],
+        bbm: [
+          "Jalur ayat (sentence strips) bagi situasi kelas dan perpustakaan.",
+          "Kad peranan (guru, pengawas, pustakawan)."
+        ],
+        pdp: [
+          "Set Induksi: Lakonan ringkas situasi di perpustakaan sekolah.",
+          "Aktiviti Utama: Murid menyusun perkataan menjadi ayat perintah yang betul dan membaca dengan intonasi sopan.",
+          "Penutup: Rumusan tanda noktah (.) di akhir ayat perintah."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.3.2",
+        bahagian: "Bahagian B · Topik 16",
+        tajuk: "16. Ayat Seruan",
+        nota: [
+          "Ayat yang melahirkan perasaan kuat seperti kagum, terkejut, sakit, atau gembira. Dimulakan dengan kata seru dan diakhiri dengan tanda seru (!).",
+          "Contoh: Wah, bersihnya sekolah kita! | Amboi, sedapnya kek ini! | Aduh, jari saya terluka!"
+        ],
+        bbm: [
+          "Kad gambar situasi (kek hari jadi, kelas bersih, jari terluka).",
+          "Kad tanda seru merah (!)."
+        ],
+        pdp: [
+          "Set Induksi: Tunjukkan gambar kek besar dan minta murid beri reaksi spontan.",
+          "Aktiviti Utama: Murid membina 3 ayat seruan mengikut gambar situasi secara berkumpulan.",
+          "Penutup: Persembahan bacaan ayat seruan dengan intonasi paling ekspresif."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.3.1",
+        bahagian: "Bahagian B · Topik 17",
+        tajuk: "17. Ayat Tunggal",
+        nota: [
+          "Ayat yang paling ringkas, mengandungi satu subjek (siapa/apa) dan satu predikat (buat apa/bagaimana).",
+          "Contoh: Ali membaca buku. | Kucing itu comel. | Ibu menyapu lantai."
+        ],
+        bbm: [
+          "Kad dua warna: Hijau (Subjek) & Kuning (Predikat).",
+          "Gambar situasi tunggal."
+        ],
+        pdp: [
+          "Set Induksi: Gabungkan 1 kad hijau (Ali) dengan 1 kad kuning (membaca buku).",
+          "Aktiviti Utama: Murid mencantumkan kad subjek dan predikat untuk membina 4 ayat tunggal.",
+          "Penutup: Semakan huruf besar di awal ayat dan noktah di hujung."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.3.1",
+        bahagian: "Bahagian B · Topik 18",
+        tajuk: "18. Ayat Majmuk",
+        nota: [
+          "Ayat yang menggabungkan dua ayat tunggal dengan menggunakan kata hubung (dan, tetapi, atau, kerana, sambil).",
+          "Gabungan: Ali membaca buku + Abu membaca buku → Ali dan Abu membaca buku.",
+          "Contoh lain: Laila suka menyanyi tetapi adiknya suka melukis."
+        ],
+        bbm: [
+          "Kad 2 ayat tunggal + kad kata hubung (dan, tetapi, kerana, sambil).",
+          "Papan putih mini kumpulan."
+        ],
+        pdp: [
+          "Set Induksi: Tulis 2 ayat pendek dan cabar murid gabungkannya jadi 1 ayat sahaja.",
+          "Aktiviti Utama: Kumpulan menggabungkan 3 pasangan ayat tunggal menggunakan kata hubung yang sesuai.",
+          "Penutup: Bacaan ayat majmuk terhasil secara beramai-ramai."
+        ]
+      },
+      {
+        tahun: 1,
+        kemahiran: "Tatabahasa",
+        sp: "SP 5.3.2",
+        bahagian: "Bahagian B · Topik 19",
+        tajuk: "19. Ayat Penyata",
+        nota: [
+          "Ayat yang diucapkan untuk memberikan maklumat, menyatakan berita, atau bercerita. Sentiasa diakhiri dengan tanda noktah (.).",
+          "Contoh: Hari ini hari Isnin. | Rumah nenek saya berada di kampung. | Kami sekeluarga pergi berkelah."
+        ],
+        bbm: [
+          "Kad berita ringkas & gambar percutian keluarga.",
+          "Senarai semak tanda baca (. ? !)."
+        ],
+        pdp: [
+          "Set Induksi: Minta murid beritahu 1 maklumat tentang diri mereka hari ini.",
+          "Aktiviti Utama: Murid membezakan Ayat Penyata (.), Ayat Tanya (?), dan Ayat Seruan (!).",
+          "Penutup: Tulis 2 ayat penyata dalam buku latihan."
         ]
       },
 
@@ -346,10 +746,7 @@
           "Bimbing murid mendengar arahan 2 hingga 3 langkah dengan teliti sebelum bertindak.",
           "Gunakan bahasa yang sopan semasa memberikan respons (Ya, cikgu / Baiklah)."
         ],
-        bbm: [
-          "Kad arahan ringkas (contoh: 'Berdiri, tepuk tangan dua kali, kemudian duduk').",
-          "Wisel kecil atau loceng isyarat mula."
-        ],
+        bbm: ["Kad arahan ringkas.", "Wisel kecil atau loceng isyarat mula."],
         pdp: [
           "Set Induksi: Permainan 'Cikgu Kata' (Simon Says).",
           "Aktiviti Utama: Murid secara berpasangan memberi dan melaksanakan arahan mudah di dalam kelas.",
@@ -365,10 +762,7 @@
           "Fokus bacaan mekanis dengan jeda (berhenti seketika) di tanda koma (,) dan titik (.).",
           "Latih murid menjawab soalan pemahaman mudah menggunakan kata tanya: Siapa, Apa, Di mana."
         ],
-        bbm: [
-          "Buku cerita bergambar bersaiz besar (Big Book).",
-          "Penanda bacaan kertas (reading strip) untuk membantu fokus baris ayat."
-        ],
+        bbm: ["Buku cerita bergambar bersaiz besar (Big Book).", "Penanda bacaan kertas (reading strip)."],
         pdp: [
           "Set Induksi: Soal jawab berdasarkan kulit buku cerita (teka jalan cerita).",
           "Aktiviti Utama: Bacaan bergilir secara pasangan (Pair Reading) diikuti soalan 5W1H ringkas.",
@@ -384,10 +778,7 @@
           "Gunakan rumus mudah: Siapa + Buat Apa + Di Mana (contoh: Ibu memasak nasi di dapur).",
           "Pastikan huruf besar di awal ayat dan tanda noktah (.) di hujung ayat."
         ],
-        bbm: [
-          "Gambar tunggal situasi harian (rumah, kantin, taman).",
-          "Peta jadual 3 lajur (Siapa | Aktiviti | Tempat)."
-        ],
+        bbm: ["Gambar tunggal situasi harian.", "Peta jadual 3 lajur (Siapa | Aktiviti | Tempat)."],
         pdp: [
           "Set Induksi: Guru paparkan gambar dan minta murid sebut satu benda yang dilihat.",
           "Aktiviti Utama: Lengkapkan jadual 3 lajur dan gabungkan menjadi 3 ayat lengkap.",
@@ -403,10 +794,7 @@
           "Pantun dua kerat mempunyai rima hujung (a-a), manakala pantun empat kerat mempunyai rima (a-b-a-b).",
           "Baris pembayang biasanya berkaitan alam sekitar, manakala baris maksud membawa nasihat."
         ],
-        bbm: [
-          "Kertas mahjong dengan potongan baris pantun berwarna.",
-          "Klip muzik irama asli/perlahan sebagai latar."
-        ],
+        bbm: ["Kertas mahjong dengan potongan baris pantun berwarna.", "Klip muzik irama asli/perlahan."],
         pdp: [
           "Set Induksi: Guru melafazkan pantun dua kerat sambil bertepuk tangan mengikut rentak.",
           "Aktiviti Utama: Murid memadankan keratan pembayang dengan keratan maksud yang betul.",
@@ -422,10 +810,7 @@
           "KGND Pertama: saya, aku, kami, kita. KGND Kedua: awak, kamu. KGND Ketiga: dia, beliau, mereka.",
           "Kata kerja aktif menunjukkan perbuatan yang dilakukan (menyapu, membaca, berlari)."
         ],
-        bbm: [
-          "Kad watak (saya, kamu, mereka) dan kad aksi.",
-          "Lembaran kerja isi tempat kosong."
-        ],
+        bbm: ["Kad watak (saya, kamu, mereka) dan kad aksi.", "Lembaran kerja isi tempat kosong."],
         pdp: [
           "Set Induksi: Tunjuk kepada diri sendiri ('saya') dan kepada rakan ('kamu') secara pantas.",
           "Aktiviti Utama: Murid membentuk ayat menggunakan 1 kad KGND + 1 kad kata kerja.",
@@ -443,10 +828,7 @@
           "Gunakan ayat yang lengkap, intonasi sopan, dan huraian ringkas apabila menerangkan sesuatu perkara.",
           "Gunakan kata hubung 'kerana' apabila menyatakan alasan atau pendapat."
         ],
-        bbm: [
-          "Kad situasi harian (contoh: menjaga kebersihan kantin).",
-          "Mikrofon mainan untuk sesi bercakap."
-        ],
+        bbm: ["Kad situasi harian.", "Mikrofon mainan untuk sesi bercakap."],
         pdp: [
           "Set Induksi: Soalan pemanas badan — 'Apakah makanan kegemaran kamu di kantin dan mengapa?'",
           "Aktiviti Utama: Think-Pair-Share mengenai satu situasi dan bentangkan alasan kumpulan.",
@@ -462,10 +844,7 @@
           "Isi tersurat ialah maklumat yang tertulis secara jelas di dalam petikan.",
           "Ajar murid teknik menggarisi kata kunci dalam soalan sebelum mencari jawapan di dalam teks."
         ],
-        bbm: [
-          "Petikan cerita pendek 2–3 perenggan.",
-          "Pensel warna atau pen penanda."
-        ],
+        bbm: ["Petikan cerita pendek 2–3 perenggan.", "Pensel warna atau pen penanda."],
         pdp: [
           "Set Induksi: Tunjukkan tajuk petikan dan minta murid ramalkan isi cerita.",
           "Aktiviti Utama: Murid membaca senyap, garisi jawapan dalam teks, dan lengkapkan 4 soalan pemahaman.",
@@ -481,10 +860,7 @@
           "Ayat tunggal mempunyai satu subjek dan satu predikat (Ali bermain bola).",
           "Ayat majmuk menggabungkan dua ayat menggunakan kata hubung seperti dan, tetapi, kerana, sambil."
         ],
-        bbm: [
-          "Kad 'Jambatan Kata Hubung' (dan, tetapi, kerana, sambil).",
-          "Gambar situasi tunggal (contoh: suasana di taman permainan)."
-        ],
+        bbm: ["Kad 'Jambatan Kata Hubung' (dan, tetapi, kerana, sambil).", "Gambar situasi tunggal."],
         pdp: [
           "Set Induksi: Bina 2 ayat pendek tentang gambar yang dipaparkan.",
           "Aktiviti Utama: Gunakan kad kata hubung untuk menyambung 2 ayat tunggal menjadi ayat majmuk.",
@@ -500,10 +876,7 @@
           "Beri penekanan pada maksud tersirat di sebalik pantun nasihat (rajin belajar, hormati ibu bapa).",
           "Gunakan mimik muka dan nada suara yang sesuai semasa bercerita."
         ],
-        bbm: [
-          "Topeng watak ringkas atau boneka jari.",
-          "Poster pantun nasihat."
-        ],
+        bbm: ["Topeng watak ringkas atau boneka jari.", "Poster pantun nasihat."],
         pdp: [
           "Set Induksi: Guru lafazkan satu pantun nasihat dan minta murid teka pengajarannya.",
           "Aktiviti Utama: Kumpulan membincangkan maksud pantun dan melakonkan situasi berkaitan.",
@@ -520,10 +893,7 @@
           "Kata adjektif menerangkan sifat atau keadaan (tinggi, laju, wangi, rajin).",
           "Penjodoh bilangan asas: buah (kereta), ekor (haiwan), orang (manusia), batang (pensel)."
         ],
-        bbm: [
-          "Roda aksi (kata kerja) dan kad situasi.",
-          "Kad padanan gambar dengan penjodoh bilangan."
-        ],
+        bbm: ["Roda aksi (kata kerja) dan kad situasi.", "Kad padanan gambar dengan penjodoh bilangan."],
         pdp: [
           "Set Induksi: Permainan 'Teka Aksi' (Charades) di hadapan kelas.",
           "Aktiviti Utama: Murid menulis 3 ayat menggunakan gabungan Kata Kerja + Kata Adjektif + Penjodoh Bilangan.",
@@ -541,10 +911,7 @@
           "Latih murid membandingkan dua pilihan (contoh: aktiviti gotong-royong vs lawatan sambil belajar).",
           "Gunakan penanda wacana mudah: Pertama, Selain itu, Walau bagaimanapun."
         ],
-        bbm: [
-          "Poster 2 aktiviti sekolah atau risalah ringkas.",
-          "Jadual perbandingan (Peta Buih Berganda)."
-        ],
+        bbm: ["Poster 2 aktiviti sekolah atau risalah ringkas.", "Jadual perbandingan (Peta Buih Berganda)."],
         pdp: [
           "Set Induksi: Undian tangan — pilih antara 2 aktiviti hujung minggu.",
           "Aktiviti Utama: Murid membentangkan persamaan dan perbezaan secara berkumpulan.",
@@ -560,10 +927,7 @@
           "Bahan grafik merangkumi poster, jadual waktu, peta ringkas, dan iklan.",
           "Fokus pada membaca tajuk, angka/tarikh penting, dan maklumat tersurat serta tersirat."
         ],
-        bbm: [
-          "Poster kempen kebersihan atau jadual perjalanan bas.",
-          "Kertas soalan berpandu 5W1H."
-        ],
+        bbm: ["Poster kempen kebersihan atau jadual perjalanan bas.", "Kertas soalan berpandu 5W1H."],
         pdp: [
           "Set Induksi: Tunjukkan satu poster tanpa tajuk dan minta murid teka tujuan poster tersebut.",
           "Aktiviti Utama: Murid menjawab 5 soalan fakta & 1 soalan KBAT berdasarkan poster.",
@@ -579,10 +943,7 @@
           "Komponen wajib: Alamat pengirim, tarikh, kata hadap (Menemui sahabatku...), isi penting, penutup & tandatangan.",
           "Gunakan bahasa santai tetapi sopan dan ejaan yang betul."
         ],
-        bbm: [
-          "Templat kerangka surat kosong (cetakan A4).",
-          "Sampul surat contoh sebagai visual sebenar."
-        ],
+        bbm: ["Templat kerangka surat kosong (cetakan A4).", "Sampul surat contoh sebagai visual sebenar."],
         pdp: [
           "Set Induksi: Bincang perbezaan mesej WhatsApp dengan surat kiriman fizikal.",
           "Aktiviti Utama: Murid melengkapkan draf surat berdasarkan peta minda isi penting.",
@@ -598,10 +959,7 @@
           "Berikan penekanan pada pemilihan kata yang puitis serta intonasi suara yang menarik.",
           "Bimbing murid menghuraikan nilai murni yang terdapat dalam rangkap pantun atau sajak."
         ],
-        bbm: [
-          "Kad rangkap pantun empat kerat bertema alam & budi.",
-          "Audio muzik tradisional lembut."
-        ],
+        bbm: ["Kad rangkap pantun empat kerat bertema alam & budi.", "Audio muzik tradisional lembut."],
         pdp: [
           "Set Induksi: Pertandingan melafaz pantun teka-teki.",
           "Aktiviti Utama: Setiap kumpulan menghasilkan 1 rangkap pantun bertemakan sekolah.",
@@ -617,10 +975,7 @@
           "Imbuhan mengubah fungsi atau makna kata dasar.",
           "Ingatkan hukum D, T, S, P luluh bagi imbuhan meN- (sapu → menyapu, tulis → menulis)."
         ],
-        bbm: [
-          "Carta roda imbuhan & kad kata dasar.",
-          "Lembaran kerja 'Cari & Padan'."
-        ],
+        bbm: ["Carta roda imbuhan & kad kata dasar.", "Lembaran kerja 'Cari & Padan'."],
         pdp: [
           "Set Induksi: Paparkan perkataan pelik seperti 'metulis' dan minta murid betulkan.",
           "Aktiviti Utama: Pertandingan kumpulan membina paling banyak perkataan berimbuhan yang sah dalam 5 minit.",
@@ -638,10 +993,7 @@
           "Murid dilatih membuat pilihan berdasarkan fakta (kebaikan dan kelemahan).",
           "Gunakan ayat berstruktur: 'Saya memilih ___ kerana ___ walaupun ___'."
         ],
-        bbm: [
-          "Kad senario pilihan (contoh: membeli buku vs membeli permainan).",
-          "Kertas nota lekat (sticky notes)."
-        ],
+        bbm: ["Kad senario pilihan.", "Kertas nota lekat (sticky notes)."],
         pdp: [
           "Set Induksi: Soal jawab dilema mudah — RM10 untuk tabung atau makanan?",
           "Aktiviti Utama: Perbincangan meja bulat (Round Table) untuk menyenaraikan pro dan kontra.",
@@ -657,10 +1009,7 @@
           "Idea utama biasanya berada di ayat pertama (ayat topik) setiap perenggan.",
           "Idea sampingan ialah huraian atau contoh yang menyokong idea utama."
         ],
-        bbm: [
-          "Petikan rencana ringkas (tema alam sekitar / sains).",
-          "Pen penanda (highlighter) 2 warna: kuning (idea utama), hijau (idea sampingan)."
-        ],
+        bbm: ["Petikan rencana ringkas.", "Pen penanda (highlighter) 2 warna."],
         pdp: [
           "Set Induksi: Tayang satu gambar pencemaran dan minta 1 ayat kesimpulan.",
           "Aktiviti Utama: Murid menggarisi idea utama dan sampingan dalam kumpulan menggunakan pen penanda.",
@@ -673,13 +1022,10 @@
         sp: "SP 3.3.1 / 3.3.2",
         tajuk: "Menulis Perenggan Karangan & Ulasan Berdasarkan Bahan",
         nota: [
-          "Format ulasan: Pendahuluan (nyatakan tajuk bahan) → 2/3 isi tersurat + huraian tersirat → Kesimpulan ringkas.",
+          "Format ulasan: Pendahuluan → 2/3 isi tersurat + huraian tersirat → Kesimpulan ringkas.",
           "Gunakan penanda wacana: Selain itu, Seterusnya, Oleh itu."
         ],
-        bbm: [
-          "Poster infografik kebaikan bersukan / amalan kitar semula.",
-          "Rangka ulasan berpandu."
-        ],
+        bbm: ["Poster infografik kebaikan bersukan.", "Rangka ulasan berpandu."],
         pdp: [
           "Set Induksi: Minta murid senaraikan 3 isi penting yang dilihat pada poster.",
           "Aktiviti Utama: Murid menulis satu perenggan ulasan lengkap (50–80 patah perkataan).",
@@ -694,12 +1040,9 @@
         nota: [
           "Simpulan bahasa terdiri daripada dua patah perkataan (ringan tulang, buah tangan).",
           "Perumpamaan menggunakan kata bandingan seperti bagai, bak, ibarat, seperti.",
-          "Pantun budi dan pantun nasihat membawa nilai murni masyarakat seperti tolong-menolong dan bersyukur."
+          "Pantun budi dan pantun nasihat membawa nilai murni masyarakat."
         ],
-        bbm: [
-          "Kad bergambar kiasan (contoh: gambar tulang ringan vs orang rajin).",
-          "Kad pantun berbalas bertema budi bahasa."
-        ],
+        bbm: ["Kad bergambar kiasan.", "Kad pantun berbalas bertema budi bahasa."],
         pdp: [
           "Set Induksi: Lakonkan satu simpulan bahasa tanpa bercakap.",
           "Aktiviti Utama: Murid membina satu perenggan pendek dengan 2 peribahasa atau mencipta 1 rangkap pantun nasihat.",
@@ -715,10 +1058,7 @@
           "Bezakan penggunaan 'di' (kata sendi tempat: di sekolah) vs 'di-' (imbuhan: dibaca).",
           "Kata ganda penuh (buku-buku), separa (jejari), dan berentak (gotong-royong)."
         ],
-        bbm: [
-          "Carta perbezaan 'di' vs 'di-' dan 'ke' vs 'ke-'.",
-          "Lembaran kerja pengelasan kata ganda."
-        ],
+        bbm: ["Carta perbezaan 'di' vs 'di-'.", "Lembaran kerja pengelasan kata ganda."],
         pdp: [
           "Set Induksi: Paparkan 3 ayat dengan kesilapan 'di' dan minta murid kesan.",
           "Aktiviti Utama: Latih tubi bertulis secara berkumpulan membetulkan ayat dan melabel kata ganda.",
@@ -736,10 +1076,7 @@
           "Fokus pada penyampaian hujah secara tersusun, yakin, dan berfakta.",
           "Elakkan bahasa pasar; gunakan laras bahasa formal dan santun."
         ],
-        bbm: [
-          "Kad tajuk debat mini (contoh: 'Perlukah telefon pintar dibawa ke sekolah?').",
-          "Jam randik (timer) 1 minit."
-        ],
+        bbm: ["Kad tajuk debat mini.", "Jam randik (timer) 1 minit."],
         pdp: [
           "Set Induksi: Undian setuju/tidak setuju secara berdiri di sudut kelas (Four Corners).",
           "Aktiviti Utama: Sesi pembentangan hujah ringkas antara kumpulan pencadang dan pembangkang.",
@@ -755,12 +1092,9 @@
           "Latih murid membezakan fakta (boleh dibuktikan) dengan pendapat (pandangan peribadi).",
           "Kenal pasti pengajaran, nilai murni, dan kesan sesuatu peristiwa kepada masyarakat."
         ],
-        bbm: [
-          "Keratan berita ringkas atau teks cerita berunsur nilai.",
-          "Senarai soalan pemahaman bertaraf KBAT."
-        ],
+        bbm: ["Keratan berita ringkas atau teks cerita berunsur nilai.", "Senarai soalan KBAT."],
         pdp: [
-          "Set Induksi: Bacaan skimming (imbas cepat) selama 1 minit untuk cari tajuk utama.",
+          "Set Induksi: Bacaan skimming selama 1 minit untuk cari tajuk utama.",
           "Aktiviti Utama: Murid menjawab soalan tersirat dan menyatakan pendirian mereka beserta alasan.",
           "Penutup: Rumusan nilai murni bersama kelas."
         ]
@@ -771,13 +1105,10 @@
         sp: "SP 3.3.1 / 3.3.2",
         tajuk: "Karangan Pendapat & Perbincangan (Format UASA Bahagian C/D)",
         nota: [
-          "Gunakan teknik P-H-C-K bagi setiap perenggan isi: Point (Isi) + Huraian + Contoh + Kesimpulan kecil.",
-          "Sertakan penanda wacana (Selain itu, Oleh hal yang demikian, Tuntasnya) untuk kelancaran ayat."
+          "Gunakan teknik P-H-C-K bagi setiap perenggan isi: Point + Huraian + Contoh + Kesimpulan kecil.",
+          "Sertakan penanda wacana (Selain itu, Oleh hal yang demikian, Tuntasnya)."
         ],
-        bbm: [
-          "Rangka Peta Alir karangan (Pendahuluan → 3 Isi → Penutup).",
-          "Senarai semak penyuntingan kendiri (ejaan, tanda baca, penanda wacana)."
-        ],
+        bbm: ["Rangka Peta Alir karangan.", "Senarai semak penyuntingan kendiri."],
         pdp: [
           "Set Induksi: Sesi debat mini 3 minit tentang satu tajuk semasa.",
           "Aktiviti Utama: Kumpulan menulis 1 perenggan isi lengkap menggunakan teknik P-H-C-K.",
@@ -793,10 +1124,7 @@
           "Syair mempunyai 4 baris serangkap dengan rima hujung (a-a-a-a) dan kesemua baris ialah maksud.",
           "Pantun dan syair kerap digunakan untuk menyampaikan nasihat, sejarah, dan penghargaan."
         ],
-        bbm: [
-          "Contoh audio lagu syair tradisional (Irama Selendang Delima).",
-          "Teks syair dan pantun bertema semangat patriotik."
-        ],
+        bbm: ["Contoh audio lagu syair tradisional.", "Teks syair dan pantun bertema patriotik."],
         pdp: [
           "Set Induksi: Perdengarkan 1 rangkap syair dan minta murid bandingkan dengan pantun.",
           "Aktiviti Utama: Kumpulan mendendangkan syair dan menghuraikan 2 pengajaran penting.",
@@ -813,12 +1141,9 @@
           "Ayat Pasif (KGND 3): Objek + di- + Kata Kerja + oleh + Subjek (Buku itu dibaca oleh Ali).",
           "Cakap ajuk menggunakan tanda petik (\"...\") manakala cakap pindah tidak menggunakan tanda petik."
         ],
-        bbm: [
-          "Kad ayat transformasi (Aktif ↔ Pasif).",
-          "Komik pendek bergambar dialog."
-        ],
+        bbm: ["Kad ayat transformasi (Aktif ↔ Pasif).", "Komik pendek bergambar dialog."],
         pdp: [
-          "Set Induksi: Tunjukkan 2 baris dialog komik dan minta murid ceritakan semula kepada guru.",
+          "Set Induksi: Tunjukkan 2 baris dialog komik dan minta murid ceritakan semula.",
           "Aktiviti Utama: Murid menukarkan 5 ayat cakap ajuk kepada cakap pindah secara berpasangan.",
           "Penutup: Latih tubi pantas 3 soalan lisan."
         ]
@@ -831,13 +1156,18 @@
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
     const skillFilter = document.getElementById("skillFilter");
+    const statsBar = document.getElementById("statsBar");
+    const totalBadge = document.getElementById("totalBadge");
+
+    totalBadge.textContent = `DSKP Tahun 1–6 · ${dskpData.length} Modul`;
 
     function renderYearTabs() {
       yearTabsEl.innerHTML = "";
       for (let y = 1; y <= 6; y++) {
+        const count = dskpData.filter(d => d.tahun === y).length;
         const btn = document.createElement("button");
         btn.className = "year-btn" + (y === activeYear ? " active" : "");
-        btn.textContent = "Tahun " + y;
+        btn.textContent = `Tahun ${y} (${count})`;
         btn.onclick = () => {
           activeYear = y;
           renderYearTabs();
@@ -884,11 +1214,14 @@
           item.tajuk.toLowerCase().includes(q) ||
           item.kemahiran.toLowerCase().includes(q) ||
           item.sp.toLowerCase().includes(q) ||
+          (item.bahagian && item.bahagian.toLowerCase().includes(q)) ||
           item.nota.some(n => n.toLowerCase().includes(q)) ||
           item.bbm.some(b => b.toLowerCase().includes(q)) ||
           item.pdp.some(p => p.toLowerCase().includes(q));
         return matchYear && matchSkill && matchQuery;
       });
+
+      statsBar.textContent = `Memaparkan ${filtered.length} modul bagi Tahun ${activeYear}.`;
 
       if (!filtered.length) {
         cardsContainer.innerHTML = `<div class="empty">Tiada modul dijumpai bagi carian "<strong>${escapeHtml(searchInput.value)}</strong>" untuk Tahun ${activeYear}. Cuba klik butang <strong>Padam</strong> atau tukar kemahiran.</div>`;
@@ -903,12 +1236,14 @@
         const notaList = item.nota.map(n => `<li>${escapeHtml(n)}</li>`).join("");
         const bbmList = item.bbm.map(b => `<li>${escapeHtml(b)}</li>`).join("");
         const pdpList = item.pdp.map(p => `<li>${escapeHtml(p)}</li>`).join("");
+        const bahagianTag = item.bahagian ? `<span class="tag bahagian">${escapeHtml(item.bahagian)}</span>` : "";
 
         card.innerHTML = `
           <div class="card-header">
             <div>
               <h2 class="card-title">${escapeHtml(item.tajuk)}</h2>
               <div class="meta-row">
+                ${bahagianTag}
                 <span class="tag">${escapeHtml(item.kemahiran)}</span>
                 <span class="tag sp">${escapeHtml(item.sp)}</span>
               </div>
